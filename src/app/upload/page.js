@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import styles from '../../styles/Upload.module.css';
 import { useRouter } from 'next/navigation';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://sauravsinghpaliwal-fastapi.hf.space';
 
 function fmtKB(bytes) {
   if (bytes == null) return '';
