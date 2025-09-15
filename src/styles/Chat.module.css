@@ -1,0 +1,99 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  min-height: 0;     /* critical for nested scrolling */
+}
+
+/* Header */
+.header {
+  flex: 0 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.title { font-weight: 700; color: #374151; }
+.smallBtn {
+  padding: 8px 10px; border: 1px solid #e5e7eb; background: #fff; border-radius: 10px; cursor: pointer;
+}
+
+/* Body area (scrolls) */
+.body {
+  flex: 1 1 auto;
+  min-height: 0;            /* 👈 allows scrolling container to shrink */
+  overflow-y: auto;         /* 👈 chat scroll */
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Messages */
+.msg { display: flex; }
+.user { justify-content: flex-end; }
+.assistant { justify-content: flex-start; }
+
+.bubble {
+  background: #f9fafb; border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #374151;
+  line-height: 1.45;
+  width: fit-content;
+  max-width: min(720px, 70%);
+  overflow: hidden;          /* keep internals in bounds */
+}
+.user .bubble { background: #6b7280; border-color: #4b5563; color: #fff; }
+
+.content { font-size: 14px; }
+
+/* Source chips: wrap + cap height so they don't overflow the bubble */
+.sources {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;          /* 👈 wrap chips onto new lines */
+  max-height: 96px;         /* 👈 cap height */
+  overflow: auto;           /* 👈 scroll inside if too many */
+}
+.sourceChip {
+  background: #f3f4f6; border: 1px solid #d1d5db; color: #374151;
+  padding: 6px 8px; border-radius: 999px; font-size: 12px; cursor: pointer;
+}
+.sourceChip:hover { background: #e5e7eb; }
+
+/* Footer pinned to bottom (like ChatGPT) */
+.footer {
+  position: sticky;          /* 👈 pin in scrolling parent */
+  bottom: 0;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  background: #fff;
+  z-index: 5;                /* above messages */
+}
+.inputWrap { display: grid; grid-template-columns: 1fr 44px; gap: 8px; }
+.input {
+  resize: none; border-radius: 14px; border: 1px solid #d1d5db; padding: 12px;
+  font-size: 14px; outline: none; color: #374151; background: #fff;
+  max-height: 160px; overflow: auto;  /* multiline but bounded */
+}
+.send {
+  border: 0; border-radius: 14px; background: #6b7280; color: #fff;
+  font-weight: 900; font-size: 16px; cursor: pointer;
+}
+.send:disabled { opacity: .5; cursor: default; }
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #6b7280; /* grey accent */
+  text-align: center;
+}

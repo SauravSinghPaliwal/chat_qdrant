@@ -1,0 +1,78 @@
+/* ====== Page canvases ====== */
+.canvas2,
+.canvas3 {
+  height: 100vh;
+  background: #f3f4f6;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: 1fr;
+  gap: 18px;
+  box-sizing: border-box;
+  position: relative;
+}
+.canvas2 { grid-template-columns: 280px 1fr; }
+.canvas3 { grid-template-columns: 280px 1fr minmax(420px, 36%); }
+
+/* ====== Sidebar ====== */
+.sidebar,
+.sidebarCollapsed {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(16,24,40,.08);
+  overflow: hidden;
+  min-height: 0;
+}
+.sidebarCollapsed { width: 0; padding: 0; border: 0; box-shadow: none; }
+
+/* ====== Center (Chat) ====== */
+.center {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(16,24,40,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ====== Right (PDF) ====== */
+.viewer {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(16,24,40,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ====== Floating edge toggles (centered vertically on edges) ====== */
+.sidebarToggle,
+.viewerToggle,
+.viewerToggleClosed {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #6b7280; /* grey accent */
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22);
+}
+
+.sidebarToggle { left: 10px; }
+.viewerToggle { right: 10px; }        /* shown when viewer is open */
+.viewerToggleClosed { right: 10px; }  /* shown when viewer is closed */
+
+/* Utilities */
+.scrollY { overflow-y: auto; }

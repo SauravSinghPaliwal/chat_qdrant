@@ -1,0 +1,45 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #fff;
+}
+
+.header {
+  flex: 0 0 auto;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.crumb {
+  font-weight: 600; font-size: 14px; max-width: 520px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color:#374151;
+}
+
+.iconBtn {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; color: #374151;
+}
+.iconBtn:hover { background: #f3f4f6; }
+
+/* The viewer fills all remaining height */
+.viewer {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.viewer :global(.rpv-core__viewer) { height: 100%; }
+
+.centerEmpty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+  text-align: center;
+  padding: 24px;
+}
